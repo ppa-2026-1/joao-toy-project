@@ -1,0 +1,88 @@
+# USER API ================================================================
+
+@host=localhost:8080
+
+### TODOS OS USUÁRIOS
+GET /api/v1/users HTTP/1.1
+Host: localhost:8080
+Accept: application/json
+
+
+### Get all users
+# @name= getAllUsers
+
+GET /api/v1/users HTTP/1.1
+Host: {{host}}
+Accept: application/json
+
+### Create a new valid User
+# @name = createNewUser
+
+POST /api/v1/users HTTP/1.1
+Host: {{host}}
+Content-Type: application/json
+
+{
+    "email": "batata@potato.com",
+    "password": "1234RT56",
+    "handle": "papas",
+    "name": "Kartofel",
+    "roles": [
+        "ROLE_USER"
+    ],
+    "company": "potato inc"
+}
+
+
+### Try and create an invalid User
+# @name = tryCreateInvalidUser
+
+POST /api/v1/users HTTP/1.1
+Host: {{host}}
+Content-Type: application/json
+
+{
+    "email": "batata@potato.com",
+    "password": "1234",
+    "handle": "papas",
+    "name": "Kartofel",
+    "roles": [
+        "ROLE_USER"
+    ],
+    "company": "potato inc"
+}
+
+### GET FIRST 10 REPORTS
+
+GET /api/v1/vulnerability-reports HTTP/1.1
+Host: {{host}}
+Accept: application/json
+
+
+
+### GET THIRD PAGE
+
+GET /api/v1/vulnerability-reports?page=0&size=2 HTTP/1.1
+Host: {{host}}
+Accept: application/json
+
+
+
+### Try and create an invalid Vulnerability Report
+# @name = tryCreateInvalidVulnerabilityReport
+
+POST /api/v1/vulnerability-reports HTTP/1.1
+Host: {{host}}
+Content-Type: application/json
+
+{
+    "systemUnderTest": "System F",
+    "userId": 1,
+    "vulnerabilities": [
+        {
+            "title": "SQL Injection",
+            "description": "The application is vulnerable to SQL injection attacks.",
+            "severity": "HIGH"
+        }
+    ]
+}
