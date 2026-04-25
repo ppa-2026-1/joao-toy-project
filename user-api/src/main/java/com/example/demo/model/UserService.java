@@ -17,7 +17,7 @@ import com.example.demo.repository.entity.User;
 
 import jakarta.validation.Valid;
 
-@Validated // spring, por favor, processe essa classe na fila de validação
+@Validated 
 @Service
 public class UserService {
 
@@ -37,7 +37,6 @@ public class UserService {
         this.defaultRoles = defaultRoles;
     }
     
-                       // este objeto deve ser válido
     public void registerNewUser(@Valid NewUserDTO newUser) {
 
         userRepository.findByHandle(newUser.handle())

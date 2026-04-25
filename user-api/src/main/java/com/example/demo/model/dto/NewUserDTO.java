@@ -12,9 +12,9 @@ import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
-// Validação Declarativa
 
-public record NewUserDTO( // "bolsa de dados" -> representa o JSON
+
+public record NewUserDTO( 
     
     @Size(min = 5, max = 255, message = "O nome deve ter entre 5 e 255 caracteres")
     String name,
