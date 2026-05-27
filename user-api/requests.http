@@ -1,0 +1,47 @@
+# USER API ================================================================
+
+#Usei o docker para o postgres e mudei a porta para 8085
+
+@host=localhost:8085
+
+### Create a new valid User
+# @name = createNewUser
+
+POST /api/v1/users HTTP/1.1
+Host: {{host}}
+Content-Type: application/json
+
+{
+    "email": "batata@potato.com",
+    "password": "1234RT56",
+    "handle": "papas",
+    "name": "Kartofel",
+    "roles": [
+        "ROLE_USER"
+    ],
+    "company": "potato inc"
+}
+
+### Get all users só é permitido para usuario com token valido
+
+GET /api/v1/users HTTP/1.1
+Host: {{host}}
+Accept: application/json
+Authorization: Bearer zjAlndKpCSEakc8XG07LBdVoAk8JqEPvzMIWpc8Vy-E=
+### Sair
+POST /api/v1/auth/logout HTTP/1.1
+Host: localhost:8085
+Authorization: Bearer zjAlndKpCSEakc8XG07LBdVoAk8JqEPvzMIWpc8Vy-E=
+
+
+
+### Autenticar e receber um TOKEN
+POST /api/v1/auth/login HTTP/1.1
+Host: localhost:8085
+Content-Type: application/json
+
+{
+    "username": "papas",
+    "password": "1234RT56"
+
+}
