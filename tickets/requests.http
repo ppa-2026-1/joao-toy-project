@@ -1,0 +1,36 @@
+# USER API ================================================================
+
+@host=localhost:8080
+
+### TODOS OS USUÁRIOS
+
+
+
+### Get all users do serviço auth
+# @name= getAllUsers
+
+GET /api/v1/users HTTP/1.1
+Host: localhost:8085
+Accept: application/json
+Authorization: Bearer W86Jos6cFuDqRLs_uMvYeoMl78IPa5GjKtjy4AL0ZsQ=
+
+
+### 
+GET /api/v1/tickets HTTP/1.1
+Host: {{host}}
+Accept: application/json
+
+
+###
+POST /api/v1/tickets HTTP/1.1
+Host: {{host}}
+Content-Type: application/json
+
+{
+    "acao": "INSTALAR",
+    "objeto": "Computador",
+    "detalhes": "Instalar computador no laboratorio de pesquisa",
+    "criadorId": 1,
+    "destinatarioId": 1,
+    "responsavelId": 1
+}

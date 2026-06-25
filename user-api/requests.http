@@ -4,9 +4,13 @@
 
 @host=localhost:8085
 
-### Create a new valid User
 # @name = createNewUser
+GET /api/v1/users HTTP/1.1
+Host: localhost:8085
+Accept: application/json
+Authorization: Bearer qneqGm16Mh6XTRq2gzXpqGwItw5hNSwCvw9K7T4BBjA=
 
+###
 POST /api/v1/users HTTP/1.1
 Host: {{host}}
 Content-Type: application/json
@@ -27,11 +31,11 @@ Content-Type: application/json
 GET /api/v1/users HTTP/1.1
 Host: {{host}}
 Accept: application/json
-Authorization: Bearer zjAlndKpCSEakc8XG07LBdVoAk8JqEPvzMIWpc8Vy-E=
+Authorization: Bearer THtk3HogwZua4GWENSbPdAVGDvGlrjEAUKQS2WWVd3M=
 ### Sair
 POST /api/v1/auth/logout HTTP/1.1
 Host: localhost:8085
-Authorization: Bearer zjAlndKpCSEakc8XG07LBdVoAk8JqEPvzMIWpc8Vy-E=
+Authorization: Bearer THtk3HogwZua4GWENSbPdAVGDvGlrjEAUKQS2WWVd3M=
 
 
 

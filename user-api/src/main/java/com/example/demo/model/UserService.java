@@ -4,10 +4,13 @@ import java.util.HashSet;
 import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.client.RestClient;
 
+import com.example.demo.model.dto.NewTicketDTO;
 import com.example.demo.model.dto.NewUserDTO;
 import com.example.demo.repository.RoleRepository;
 import com.example.demo.repository.UserRepository;
@@ -25,16 +28,20 @@ public class UserService {
     private RoleRepository roleRepository;
     private BCryptPasswordEncoder passwordEncoder;
     private Set<String> defaultRoles;
+    private final RestClient restClient;
 
     public UserService(
             UserRepository userRepository, 
             RoleRepository roleRepository,
-            @Value("${app.user.default.roles}") Set<String> defaultRoles) {
+            RestClient.Builder restClientBuilder,
+            @Value("${app.user.default.roles}"
+            ) Set<String> defaultRoles) {
 
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;   
         this.passwordEncoder = new BCryptPasswordEncoder();
         this.defaultRoles = defaultRoles;
+        this.restClient = restClientBuilder.baseUrl("http://localhost:8080").build();
     }
     
                        // este objeto deve ser válido
@@ -75,7 +82,35 @@ public class UserService {
         profile.setUser(user);
         user.setProfile(profile);
 
-        userRepository.save(user); 
+        userRepository.save(user);
+
+        //criar ticket
+
+        NewTicketDTO ticketRequest = new NewTicketDTO(
+            "INSTALAR",
+            "workstation",
+            "Precisa-se instalar um workstation para o novo usuario " + user.getHandle(),
+            user.getId(),
+            user.getId(),
+            user.getId()
+
+        );
+
+        // 2. Faz a requisição POST síncrona para o microserviço externo
+        try {
+            restClient.post()
+                .uri("/api/v1/tickets")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(ticketRequest)
+                .retrieve()
+                .toBodilessEntity(); // Executa o envio (ignora o corpo da resposta se for apenas 201 Created)
+                
+            System.out.println("Ticket enviado com sucesso para o microserviço!");
+        } catch (Exception e) {
+            // Trate o erro caso o microserviço externo esteja fora do ar
+            System.err.println("Falha ao enviar ticket para o microserviço: " + e.getMessage());
+            // Dependendo da regra de negócio, você pode lançar uma exceção para dar Rollback no usuário
+        }
     }
 
 
